@@ -1,0 +1,11 @@
+QT.quickshapesdesignhelpers_private.VERSION = 6.12.1
+QT.quickshapesdesignhelpers_private.name = QtQuickShapesDesignHelpers
+QT.quickshapesdesignhelpers_private.module =
+QT.quickshapesdesignhelpers_private.libs = $$QT_MODULE_LIB_BASE
+QT.quickshapesdesignhelpers_private.includes = $$QT_MODULE_INCLUDE_BASE/QtQuickShapesDesignHelpers/6.12.1 $$QT_MODULE_INCLUDE_BASE/QtQuickShapesDesignHelpers/6.12.1/QtQuickShapesDesignHelpers
+QT.quickshapesdesignhelpers_private.frameworks = 
+QT.quickshapesdesignhelpers_private.depends = gui_private quick_private quickshapes_private quickshapesdesignhelpers
+QT.quickshapesdesignhelpers_private.uses = 
+QT.quickshapesdesignhelpers_private.module_config = v2 internal_module
+QT.quickshapesdesignhelpers_private.enabled_features = 
+QT.quickshapesdesignhelpers_private.disabled_features = 

@@ -1,0 +1,13 @@
+QT.multimedia_private.VERSION = 6.12.1
+QT.multimedia_private.name = QtMultimedia
+QT.multimedia_private.module =
+QT.multimedia_private.libs = $$QT_MODULE_LIB_BASE
+QT.multimedia_private.includes = $$QT_MODULE_INCLUDE_BASE/QtMultimedia/6.12.1 $$QT_MODULE_INCLUDE_BASE/QtMultimedia/6.12.1/QtMultimedia
+QT.multimedia_private.frameworks = 
+QT.multimedia_private.depends = core_private gui_private multimedia
+QT.multimedia_private.uses = 
+QT.multimedia_private.module_config = v2 internal_module
+QT.multimedia_private.enabled_features = native_windows_backend wasapi multimedia-quick spatialaudio spatialaudio_quick3d ffmpeg
+QT.multimedia_private.disabled_features = pipewire pipewire_screencapture pipewire_symbolloader alsa avfoundation coreaudio videotoolbox gstreamer gstreamer_photography gstreamer_gl gstreamer_gl_wayland gstreamer_gl_egl gstreamer_gl_x11 gpu_vivante gstreamer_qt_api linux_v4l linux_dmabuf vaapi mmrenderer qnx_io_audio qnx_io_snd native_android_backend native_darwin_backend native_ohos_backend pulseaudio aaudio ohaudio wasm ffmpeg_stubs
+QMAKE_INCDIR_FFMPEG = C:/FFmpeg-n9.0.2/build/mingw/installed/include
+QMAKE_LIBS_FFMPEG = C:/FFmpeg-n9.0.2/build/mingw/installed/bin/swscale.lib C:/FFmpeg-n9.0.2/build/mingw/installed/bin/swresample.lib C:/FFmpeg-n9.0.2/build/mingw/installed/bin/avutil.lib C:/FFmpeg-n9.0.2/build/mingw/installed/bin/avformat.lib C:/FFmpeg-n9.0.2/build/mingw/installed/bin/avcodec.lib

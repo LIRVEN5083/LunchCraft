@@ -1,0 +1,11 @@
+QT.quick3dspatialaudio_private.VERSION = 6.12.1
+QT.quick3dspatialaudio_private.name = QtQuick3DSpatialAudio
+QT.quick3dspatialaudio_private.module =
+QT.quick3dspatialaudio_private.libs = $$QT_MODULE_LIB_BASE
+QT.quick3dspatialaudio_private.includes = $$QT_MODULE_INCLUDE_BASE/QtQuick3DSpatialAudio/6.12.1 $$QT_MODULE_INCLUDE_BASE/QtQuick3DSpatialAudio/6.12.1/QtQuick3DSpatialAudio
+QT.quick3dspatialaudio_private.frameworks = 
+QT.quick3dspatialaudio_private.depends = quick3d_private spatialaudio_private multimediaquick_private quick3dspatialaudio
+QT.quick3dspatialaudio_private.uses = 
+QT.quick3dspatialaudio_private.module_config = v2 internal_module
+QT.quick3dspatialaudio_private.enabled_features = 
+QT.quick3dspatialaudio_private.disabled_features = 

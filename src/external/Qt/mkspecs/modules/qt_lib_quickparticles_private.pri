@@ -1,0 +1,11 @@
+QT.quickparticles_private.VERSION = 6.12.1
+QT.quickparticles_private.name = QtQuickParticles
+QT.quickparticles_private.module =
+QT.quickparticles_private.libs = $$QT_MODULE_LIB_BASE
+QT.quickparticles_private.includes = $$QT_MODULE_INCLUDE_BASE/QtQuickParticles/6.12.1 $$QT_MODULE_INCLUDE_BASE/QtQuickParticles/6.12.1/QtQuickParticles
+QT.quickparticles_private.frameworks = 
+QT.quickparticles_private.depends = core_private gui_private qml_private quick_private quickparticles
+QT.quickparticles_private.uses = 
+QT.quickparticles_private.module_config = v2 internal_module
+QT.quickparticles_private.enabled_features = 
+QT.quickparticles_private.disabled_features = 

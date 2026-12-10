@@ -1,0 +1,11 @@
+QT.quickcontrols2fluentwinui3_private.VERSION = 6.12.1
+QT.quickcontrols2fluentwinui3_private.name = QtQuickControls2FluentWinUI3
+QT.quickcontrols2fluentwinui3_private.module =
+QT.quickcontrols2fluentwinui3_private.libs = $$QT_MODULE_LIB_BASE
+QT.quickcontrols2fluentwinui3_private.includes = $$QT_MODULE_INCLUDE_BASE/QtQuickControls2FluentWinUI3/6.12.1 $$QT_MODULE_INCLUDE_BASE/QtQuickControls2FluentWinUI3/6.12.1/QtQuickControls2FluentWinUI3
+QT.quickcontrols2fluentwinui3_private.frameworks = 
+QT.quickcontrols2fluentwinui3_private.depends = quickcontrols2fluentwinui3
+QT.quickcontrols2fluentwinui3_private.uses = 
+QT.quickcontrols2fluentwinui3_private.module_config = v2 internal_module
+QT.quickcontrols2fluentwinui3_private.enabled_features = 
+QT.quickcontrols2fluentwinui3_private.disabled_features = 

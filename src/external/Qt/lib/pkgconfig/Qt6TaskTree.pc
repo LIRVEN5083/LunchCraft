@@ -1,0 +1,13 @@
+prefix=C:\\Qt\\6.12.1\\mingw_64
+exec_prefix=${prefix}
+bindir=${prefix}/bin
+libexecdir=${prefix}/bin
+libdir=${prefix}/lib
+includedir=${prefix}/include
+
+Name: Qt6 TaskTree
+Description: Qt TaskTree module
+Version: 6.12.1
+Libs: -L${libdir} -lQt6TaskTree
+Cflags: -I${includedir}/QtTaskTree -I${includedir} -DQT_TASKTREE_LIB
+Requires: Qt6Core Qt6Concurrent Qt6Network

@@ -1,0 +1,11 @@
+QT.qmldesignsupport_private.VERSION = 6.12.1
+QT.qmldesignsupport_private.name = QtQmlDesignSupport
+QT.qmldesignsupport_private.module =
+QT.qmldesignsupport_private.libs = $$QT_MODULE_LIB_BASE
+QT.qmldesignsupport_private.includes = $$QT_MODULE_INCLUDE_BASE/QtQmlDesignSupport/6.12.1 $$QT_MODULE_INCLUDE_BASE/QtQmlDesignSupport/6.12.1/QtQmlDesignSupport
+QT.qmldesignsupport_private.frameworks = 
+QT.qmldesignsupport_private.depends = core_private qml_private qmldesignsupport
+QT.qmldesignsupport_private.uses = 
+QT.qmldesignsupport_private.module_config = v2 internal_module
+QT.qmldesignsupport_private.enabled_features = 
+QT.qmldesignsupport_private.disabled_features = 

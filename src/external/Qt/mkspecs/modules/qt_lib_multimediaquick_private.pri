@@ -1,0 +1,11 @@
+QT.multimediaquick_private.VERSION = 6.12.1
+QT.multimediaquick_private.name = QtMultimediaQuick
+QT.multimediaquick_private.module =
+QT.multimediaquick_private.libs = $$QT_MODULE_LIB_BASE
+QT.multimediaquick_private.includes = $$QT_MODULE_INCLUDE_BASE/QtMultimediaQuick/6.12.1 $$QT_MODULE_INCLUDE_BASE/QtMultimediaQuick/6.12.1/QtMultimediaQuick
+QT.multimediaquick_private.frameworks = 
+QT.multimediaquick_private.depends = multimedia_private quick_private multimediaquick
+QT.multimediaquick_private.uses = 
+QT.multimediaquick_private.module_config = v2 internal_module
+QT.multimediaquick_private.enabled_features = 
+QT.multimediaquick_private.disabled_features = 

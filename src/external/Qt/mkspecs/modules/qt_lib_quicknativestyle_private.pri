@@ -1,0 +1,11 @@
+QT.quicknativestyle_private.VERSION = 6.12.1
+QT.quicknativestyle_private.name = QtQuickNativeStyle
+QT.quicknativestyle_private.module =
+QT.quicknativestyle_private.libs = $$QT_MODULE_LIB_BASE
+QT.quicknativestyle_private.includes = $$QT_MODULE_INCLUDE_BASE/QtQuickNativeStyle/6.12.1 $$QT_MODULE_INCLUDE_BASE/QtQuickNativeStyle/6.12.1/QtQuickNativeStyle
+QT.quicknativestyle_private.frameworks = 
+QT.quicknativestyle_private.depends = quick_private quicktemplates2_private quicknativestyle
+QT.quicknativestyle_private.uses = 
+QT.quicknativestyle_private.module_config = v2 internal_module
+QT.quicknativestyle_private.enabled_features = 
+QT.quicknativestyle_private.disabled_features = 
