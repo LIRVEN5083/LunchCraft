@@ -55,6 +55,7 @@ namespace LunchCraft {
 
             // Ищем нашу базу в системном каталоге pg_database
             QSqlQuery query(sysDb);
+            query.exec("SET lc_messages TO 'C';"); // Ошибки системной БД на английском
             query.prepare("SELECT 1 FROM pg_database WHERE datname = :dbname");
             query.bindValue(":dbname", config.dbName);
 
@@ -87,8 +88,9 @@ namespace LunchCraft {
 
     bool DbInitializer::runMigrations(QSqlDatabase& db) {
         QSqlQuery query(db);
-
+        query.exec("SET lc_messages TO 'C';");
         query.exec("SET client_min_messages TO WARNING;");
+
 
         // Создаем таблицу для хранения истории примененных миграций
         const QString createMigrationTable = R"(
