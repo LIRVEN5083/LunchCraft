@@ -16,18 +16,14 @@ set(PROJECT_SOURCES
         src/DatabaseManager.cpp
         src/initBD.h
         src/initBD.cpp
-        src/Qtinit.h
-        src/Qtinit.cpp
+        src/QtInit.h
+        src/QtInit.cpp
         src/interface.h
         src/interface.cpp
 )
 
-# Если добавишь файл ресурсов (для init.sql или иконок), раскомментируй строку ниже:
-# list(APPEND PROJECT_SOURCES src/resources.qrc)
-
 add_executable(${PROJECT_NAME} ${PROJECT_SOURCES})
 
-# Под Windows используем локальный Qt из src/external/Qt
 if(WIN32)
     set(EXT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/src/external")
 
@@ -39,11 +35,9 @@ if(WIN32)
             Qt6::Sql
     )
 
-    # Скрываем консоль Windows (на время отладки БД можно закомментировать, чтобы видеть qDebug)
-    set_target_properties(${PROJECT_NAME} PROPERTIES WIN32_EXECUTABLE TRUE)
+    set_target_properties(${PROJECT_NAME} PROPERTIES WIN32_EXECUTABLE FALSE)
 
-    # Список DLL для копирования к .exe (Qt + MinGW + клиент PostgreSQL)
-    set(WIN_DLLS
+    set(QT_WIN_DLLS
             "${EXT_DIR}/Qt/bin/Qt6Core.dll"
             "${EXT_DIR}/Qt/bin/Qt6Gui.dll"
             "${EXT_DIR}/Qt/bin/Qt6Widgets.dll"
@@ -51,15 +45,9 @@ if(WIN32)
             "${EXT_DIR}/Qt/bin/libgcc_s_seh-1.dll"
             "${EXT_DIR}/Qt/bin/libstdc++-6.dll"
             "${EXT_DIR}/Qt/bin/libwinpthread-1.dll"
-            # Клиентские библиотеки PostgreSQL (положи их в src/external/Qt/bin/)
-            "${EXT_DIR}/Qt/bin/libpq.dll"
-            "${EXT_DIR}/Qt/bin/libcrypto-3-x64.dll"
-            "${EXT_DIR}/Qt/bin/libssl-3-x64.dll"
-            "${EXT_DIR}/Qt/bin/libintl-9.dll"
-            "${EXT_DIR}/Qt/bin/libiconv-2.dll"
     )
 
-    foreach(DLL_FILE ${WIN_DLLS})
+    foreach(DLL_FILE ${QT_WIN_DLLS})
         if(EXISTS "${DLL_FILE}")
             add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
                     COMMAND ${CMAKE_COMMAND} -E copy_if_different
@@ -69,7 +57,20 @@ if(WIN32)
         endif()
     endforeach()
 
-    # Копируем плагин платформы platforms/qwindows.dll
+    file(GLOB POSTGRE_DLLS
+            "${EXT_DIR}/Postgre/*.dll"
+            "${EXT_DIR}/Postgre/bin/*.dll"
+    )
+
+    if(POSTGRE_DLLS)
+        add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
+                COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                ${POSTGRE_DLLS}
+                "$<TARGET_FILE_DIR:${PROJECT_NAME}>"
+                COMMENT "Копирование DLL библиотек PostgreSQL..."
+        )
+    endif()
+
     add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
             COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:${PROJECT_NAME}>/platforms"
             COMMAND ${CMAKE_COMMAND} -E copy_if_different
@@ -77,7 +78,6 @@ if(WIN32)
             "$<TARGET_FILE_DIR:${PROJECT_NAME}>/platforms/"
     )
 
-    # Копируем драйвер PostgreSQL sqldrivers/qsqlpsql.dll
     add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
             COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:${PROJECT_NAME}>/sqldrivers"
             COMMAND ${CMAKE_COMMAND} -E copy_if_different
@@ -85,7 +85,7 @@ if(WIN32)
             "$<TARGET_FILE_DIR:${PROJECT_NAME}>/sqldrivers/"
     )
 
-# Под Linux (Rocky Linux 9) берем системные библиотеки
+    # Под Linux (Rocky Linux 9) берем системные библиотеки
 elseif(UNIX)
     find_package(Qt6 REQUIRED COMPONENTS Widgets Sql)
 
